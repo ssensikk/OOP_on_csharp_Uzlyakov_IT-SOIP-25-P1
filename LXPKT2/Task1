@@ -1,0 +1,55 @@
+using System;
+using System.Collections.Generic;
+
+namespace University
+{
+    public class Student
+    {
+        private string _name;
+
+        private int _age;
+
+        protected int _courseNumber;
+
+        internal string _internalCode;
+
+        protected internal string _faculty;
+
+        public Student(string name, int age, int course, string faculty)
+        {
+            _name = name;
+            _age = age;
+            _courseNumber = course;
+            _faculty = faculty;
+            _internalCode = "STU-" + Guid.NewGuid().ToString()[..8];
+        }
+
+        public string GetInfo()
+        {
+            return $"{_name}, {_age} лет, {_courseNumber} курс, факультет: {_faculty}";
+        }
+
+        public void SetName(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Имя не может быть пустым");
+            _name = name.Trim();
+        }
+
+        internal void RecalculateRating()
+        {
+            _internalCode = "STU-" + Guid.NewGuid().ToString()[..8];
+            Console.WriteLine($"  [{_name}] рейтинг пересчитан, новый код: {_internalCode}");
+        }
+
+        protected virtual string GetGreeting()
+        {
+            return $"Привет, я студент {_name}";
+        }
+
+        protected internal void MarkAsSuspended()
+        {
+            Console.WriteLine($"  [{_name}] помечен как отстранённый");
+        }
+    }
+}
