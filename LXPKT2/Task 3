@@ -1,0 +1,24 @@
+namespace University
+{
+    public class StudentManager
+    {
+        internal List<Student> _students = new List<Student>();
+
+        public void Add(Student s)
+        {
+            _students.Add(s);
+            Console.WriteLine("Студент добавлен в базу");
+        }
+
+        public void RunMonthlyUpdate()
+        {
+            Console.WriteLine("--- Ежемесячное обновление ---");
+            foreach (var s in _students)
+            {
+                s.RecalculateRating(); // internal-метод: сборка та же — ок
+            }
+        }
+
+        internal int TotalCount => _students.Count;
+    }
+}
