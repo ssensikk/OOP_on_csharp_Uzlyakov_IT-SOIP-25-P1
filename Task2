@@ -1,0 +1,32 @@
+using System;
+
+namespace ConsoleApp3
+{
+    public class Book
+    {
+        public string Title;
+     }
+        public static void ChangeBookTitle(Book b)
+        {
+            b.Title = "Новое название";
+        }
+ 
+        public static void ReassignBook(Book b)
+        {
+            b = new Book();
+            b.Title = "Совсем другая книга";
+        }
+
+        static void Main(string[] args)
+        {
+            Book myBook = new Book();
+            myBook.Title = "Преступление и наказание";
+
+            ChangeBookTitle(myBook);
+            Console.WriteLine($"После ChangeBookTitle: {myBook.Title}");
+
+            ReassignBook(myBook);
+            Console.WriteLine($"После ReassignBook: {myBook.Title}");
+        }
+    }
+}
