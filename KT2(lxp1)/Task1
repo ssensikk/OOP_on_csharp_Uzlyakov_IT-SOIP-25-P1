@@ -1,0 +1,37 @@
+using System;
+
+namespace ConsoleApp3
+{
+    public class Book
+    {
+        public string Title;
+        private int_pages;
+        public int Pages
+        {
+            get { return _pages; }
+            set
+            {
+                if (value >= 1)
+                {
+                    _pages = value;
+                }
+            }
+        }
+
+        public void PrintInfo()
+        {
+            Console.WriteLine($"Книга: {Title}, страниц: {Pages}");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Book b = new Book();
+            b.Title = "Преступление и наказание";
+            b.Pages = 500;
+            b.PrintInfo(); 
+        }
+    }
+}
