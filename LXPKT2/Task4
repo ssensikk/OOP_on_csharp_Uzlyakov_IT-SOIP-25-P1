@@ -1,0 +1,33 @@
+namespace University
+{
+    public class Program
+    {
+        public static void Main()
+        {
+            var manager = new StudentManager();
+            var student = new Student("Анна", 19, 2, "ИФМК");
+            var advanced = new AdvancedStudent("Пётр", 22, 4, "ИФМК", "нейросети");
+
+            Console.WriteLine("1. Public-методы доступны всем:");
+            Console.WriteLine("   " + student.GetInfo());
+            student.SetName("Анна Мария");
+            Console.WriteLine("   " + student.GetInfo());
+
+            Console.WriteLine("\n2. Internal-методы: мы в той же сборке — работает:");
+            manager.Add(student);
+            manager.Add(advanced);
+            manager.RunMonthlyUpdate();
+            Console.WriteLine($"   Всего студентов: {manager.TotalCount}");
+
+            Console.WriteLine("\n3. Наследник использует protected-члены:");
+            Console.WriteLine("   " + advanced.Introduce());
+            advanced.SelfSuspend();
+
+            Console.WriteLine("\n4. Попытки доступа к private/protected извне:");
+            Console.WriteLine("   student._name        -> ошибка компиляции");
+            Console.WriteLine("   student._courseNumber -> ошибка компиляции");
+            Console.WriteLine("   student.GetGreeting() -> ошибка компиляции");
+
+        }
+    }
+}
