@@ -1,0 +1,25 @@
+namespace University
+{
+    public class AdvancedStudent : Student
+    {
+        private readonly string _researchTopic;
+        public AdvancedStudent(string name, int age, int course,
+                               string faculty, string researchTopic)
+            : base(name, age, course, faculty)
+        {
+            _researchTopic = researchTopic;
+        }
+        protected override string GetGreeting()
+        {
+            return $"Привет, я {_researchTopic}-исследователь на {_courseNumber} курсе";
+        }
+        public string Introduce()
+        {
+            return GetGreeting() + $" ({_faculty})";
+        }
+        public void SelfSuspend()
+        {
+            MarkAsSuspended(); // доступ есть — мы наследник
+        }
+    }
+}
