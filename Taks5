@@ -1,0 +1,31 @@
+using System;
+
+namespace ConsoleApp3
+{
+    public class Phone
+    {
+        public string Brand;
+        public int BatteryLevel { get; set; }
+        public void ShowStatus()
+        {
+            Console.WriteLine($"Телефон {Brand}, заряд батареи: {BatteryLevel}%");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            
+            Phone phone1 = new Phone();
+            phone1.Brand = "Samsung";
+            phone1.BatteryLevel = 85;
+            phone1.ShowStatus();
+
+            Phone phone2 = new Phone();
+            phone2.Brand = "iPhone";
+            phone2.BatteryLevel = 20;
+            phone2.ShowStatus();
+        }
+    }
+}
