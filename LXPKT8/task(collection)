@@ -1,0 +1,98 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+public class Book
+{
+    public int Id { get; set; }
+    public string Title { get; set; }
+    public string Author { get; set; }
+
+    public Book(int id, string title, string author)
+    {
+        Id = id;
+        Title = title;
+        Author = author;
+    }
+
+    public override string ToString() => $"#{Id} \"{Title}\" — {Author}";
+}
+
+class Program
+{
+    static List<Book> catalog = new List<Book>();
+    static Dictionary<int, string> issuedBooks = new Dictionary<int, string>();
+    static HashSet<string> readers = new HashSet<string>();
+
+    static void AddBook(Book book)
+    {
+        if (catalog.Any(b => b.Id == book.Id))
+        {
+            Console.WriteLine($"Книга с ID={book.Id} уже есть в каталоге.");
+            return;
+        }
+        catalog.Add(book);
+    }
+
+    static void IssueBook(int bookId, string readerName)
+    {
+        Book book = catalog.FirstOrDefault(b => b.Id == bookId);
+        if (book == null)
+        {
+            Console.WriteLine($"Книга с ID={bookId} не найдена.");
+            return;
+        }
+
+        if (issuedBooks.ContainsKey(bookId))
+        {
+            Console.WriteLine($"Книга \"{book.Title}\" уже выдана читателю {issuedBooks[bookId]}.");
+            return;
+        }
+
+        issuedBooks[bookId] = readerName;
+        readers.Add(readerName);
+        Console.WriteLine($"Книга \"{book.Title}\" выдана читателю {readerName}.");
+    }
+
+    static void ReturnBook(int bookId)
+    {
+        if (issuedBooks.Remove(bookId, out string reader))
+            Console.WriteLine($"Книга ID={bookId} возвращена читателем {reader}.");
+        else
+            Console.WriteLine($"Книга ID={bookId} не была выдана.");
+    }
+
+    static void PrintState()
+    {
+        Console.WriteLine("\n=== Каталог книг ===");
+        foreach (var b in catalog)
+            Console.WriteLine(b);
+
+        Console.WriteLine("\n=== Выданные книги ===");
+        if (issuedBooks.Count == 0)
+            Console.WriteLine("(нет)");
+        else
+            foreach (var (key, value) in issuedBooks)
+                Console.WriteLine($"ID={key} -> {value}");
+
+        Console.WriteLine("\n=== Уникальные читатели ===");
+        foreach (var r in readers)
+            Console.WriteLine(r);
+    }
+
+    static void Main()
+    {
+        AddBook(new Book(1, "Война и мир", "Л. Н. Толстой"));
+        AddBook(new Book(2, "Преступление и наказание", "Ф. М. Достоевский"));
+        AddBook(new Book(3, "Мастер и Маргарита", "М. А. Булгаков"));
+        AddBook(new Book(4, "Отцы и дети", "И. С. Тургенев"));
+
+        IssueBook(1, "Иванов");
+        IssueBook(2, "Петров");
+        IssueBook(3, "Иванов");
+
+        ReturnBook(2);
+        IssueBook(2, "Сидоров");
+
+        PrintState();
+    }
