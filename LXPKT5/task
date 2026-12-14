@@ -1,0 +1,52 @@
+using System;
+
+class Box<T>
+{
+    private T item;
+
+    public void Put(T newItem) => item = newItem;
+    public T Get() => item;
+}
+
+class Utils
+{
+    public static void Swap<T>(ref T a, ref T b)
+    {
+        T temp = a;
+        a = b;
+        b = temp;
+    }
+}
+
+class Pair<T1, T2>
+{
+    public T1 First;
+    public T2 Second;
+}
+
+class Program
+{
+    static void Main()
+    {
+        Box<int> numBox = new Box<int>();
+        numBox.Put(42);
+        Console.WriteLine($"Число в коробке: {numBox.Get()}");
+
+        Box<string> strBox = new Box<string>();
+        strBox.Put("Hello");
+        Console.WriteLine($"Строка в коробке: {strBox.Get()}");
+
+        int x = 5, y = 10;
+        Utils.Swap(ref x, ref y);
+        Console.WriteLine($"Числа после Swap: {x}, {y}");
+
+        string s1 = "Hello", s2 = "World";
+        Utils.Swap(ref s1, ref s2);
+        Console.WriteLine($"Строки после Swap: {s1}, {s2}");
+
+        Pair<int, string> p = new Pair<int, string>();
+        p.First = 5;
+        p.Second = "Hello";
+        Console.WriteLine($"Первое значение: {p.First}, Второе значение: {p.Second}");
+    }
+}
