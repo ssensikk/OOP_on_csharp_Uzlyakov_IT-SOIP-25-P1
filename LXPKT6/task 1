@@ -1,0 +1,39 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 10;
+        ModifyValue(a);
+        Console.WriteLine($"После ModifyValue: {a}");
+
+        int b = 20;
+        ModifyRef(ref b);
+        Console.WriteLine($"После ModifyRef: {b}");
+
+        if (GetRandomNumber(out int random))
+        {
+            Console.WriteLine($"Случайное число: {random}");
+        }
+
+        SumAndPrint(1, 2, 3, 4, 5);
+    }
+
+    static void ModifyValue(int x) => x = 999;
+
+    static void ModifyRef(ref int x) => x++;
+
+    static bool GetRandomNumber(out int number)
+    {
+        number = new Random().Next(1, 101);
+        return true;
+    }
+
+    static void SumAndPrint(params int[] values)
+    {
+        int sum = 0;
+        foreach (int v in values) sum += v;
+        Console.WriteLine($"Сумма: {sum}");
+    }
+}
